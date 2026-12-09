@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Brief / Mon dossier</title>
+<meta name="claude:search" content="A bilingual English and French prototype that helps a patient with recurrent diverticulitis prepare for a surgery consultation. The patient plots attacks on a 12-month timeline, notes which doctors and tests were involved, rates outcomes they could accept, picks questions from a bank, and gets a printable card plus a one-glance summary for the surgeon. Resembles a pre-visit questionnaire. Calm blue design.">
+<style>
+:root{--bg:#f1f6f8;--fg:#16283a;--mut:#5a6f80;--card:#fff;--line:#d3dfe6;--ac:#1f6f8b;--acf:#fff;--am:#e8a33d;--soft:#e2eef4;--hf:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--bf:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a24;--fg:#e8f0f5;--mut:#9fb4c2;--card:#162634;--line:#2a3f50;--ac:#6fc1dc;--acf:#0e1a24;--am:#f0b955;--soft:#1c3040}}
+:root[data-theme="dark"]{--bg:#0e1a24;--fg:#e8f0f5;--mut:#9fb4c2;--card:#162634;--line:#2a3f50;--ac:#6fc1dc;--acf:#0e1a24;--am:#f0b955;--soft:#1c3040}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--bf)}
+.w{max-width:780px;margin:0 auto;padding:0 16px}
+main{padding-bottom:56px}
+h1,h2,h3{font-family:var(--hf);font-weight:700;line-height:1.2;margin:0 0 .4em}
+h1{font-size:2.3rem;letter-spacing:-.01em}h2{font-size:1.6rem;margin-top:.6em}h3{font-size:1.1rem;margin-top:1.3em}
+p{margin:.3em 0 1em;max-width:64ch}
+.hero{background:linear-gradient(135deg,#12263a 0%,#1f5f7e 100%);color:#fff;padding:22px 0 20px}
+.hero p{color:#cfe3ee;margin:.2em 0 0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mut{color:var(--mut)}
+.proto{background:var(--soft);border-left:4px solid var(--am);border-radius:0 8px 8px 0;padding:9px 13px;font-size:.9rem;margin:16px 0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.btn{background:var(--ac);color:var(--acf);border:0;border-radius:999px;padding:11px 24px;font-weight:700}
+.btn.alt{background:transparent;color:var(--ac);border:2px solid var(--ac)}
+.lg{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px;font-weight:700}
+.lnk{background:none;border:0;color:var(--ac);text-decoration:underline;padding:4px;align-self:end}
+:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.steps{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
+.steps button{flex:1;min-width:104px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 6px;color:var(--mut);font-size:.9rem}
+.steps button[aria-current=step]{border-color:var(--ac);background:var(--ac);color:var(--acf);font-weight:700}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;box-shadow:0 1px 3px rgba(22,40,58,.08)}
+label{display:flex;flex-direction:column;font-size:.86rem;color:var(--mut);gap:4px;font-weight:600}
+select,input[type=number],input[type=text],textarea{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px;color:var(--fg);width:100%;font-weight:400}
+textarea{min-height:72px;resize:vertical}
+.sl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.sl label{color:var(--fg);font-size:1rem}
+.sl div{display:flex;gap:12px;align-items:center}
+.sl input{flex:1;accent-color:var(--ac)}
+.sl output{font-weight:700;min-width:1.8em;text-align:right;font-family:var(--hf);font-size:1.2rem}
+.rad{display:flex;gap:10px;align-items:flex-start;flex-direction:row;color:var(--fg);font-size:1rem;padding:6px 0;font-weight:400}
+.rad input{width:auto;margin-top:5px;accent-color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px}
+.chip[aria-pressed=true]{background:var(--ac);color:var(--acf);border-color:var(--ac);font-weight:700}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.nav{display:flex;justify-content:space-between;margin-top:26px;gap:10px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin:18px 0;box-shadow:0 1px 3px rgba(22,40,58,.08)}
+.sheet h2{border-bottom:3px solid var(--am);padding-bottom:6px;margin-top:0}
+.tag{font-size:.85rem;color:var(--mut)}
+.sum{font-weight:700;margin:4px 0 12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.g h3{margin:0 0 2px;font-size:.9rem;color:var(--mut);font-family:var(--bf);font-weight:700}
+.g p{margin:0;white-space:pre-wrap}
+ol{padding-left:1.3em}li{margin:.6em 0}
+.ln{border-bottom:1px solid var(--line);height:30px}
+.leg{font-size:.8rem;color:var(--mut)}
+.foot{font-size:.8rem;color:var(--mut);margin-top:14px}
+@media print{
+:root,:root[data-theme]{--bg:#fff;--fg:#000;--mut:#444;--card:#fff;--line:#999;--ac:#1d4a60;--soft:#eee;--am:#b87a0a}
+.noprint{display:none!important}
+.w{max-width:none;padding:0}
+.sheet{border:0;box-shadow:none;padding:0;margin:0;break-after:page}
+}
+</style>
+</head>
+<body>
+<div class="hero noprint"><div class="w" id="hd"></div></div>
+<main class="w" id="app"></main>
+<script>
+const D={
+app:["My Brief","Mon dossier"],
+sub:["Get ready for your surgery consultation about recurrent diverticulitis. About 10 minutes.","Préparez votre consultation de chirurgie pour la diverticulite récurrente. Environ 10 minutes."],
+proto:["Prototype for discussion. The wording has not yet been reviewed by a surgeon. Nothing you enter is saved or sent.","Prototype de discussion. Le texte n’a pas encore été révisé par un chirurgien. Rien de ce que vous saisissez n’est enregistré ni envoyé."],
+st0:["My year","Mon année"],st1:["Worst case","Pire scénario"],st2:["About me","À mon sujet"],st3:["More questions","Autres questions"],st4:["My brief","Mon dossier"],
+h0:["Your last 12 months","Vos 12 derniers mois"],
+p0:["Add each attack you remember. If you saw a doctor or had tests, note who and where. Rough answers are fine, and “I’m not sure” is a good answer.","Ajoutez chaque crise dont vous vous souvenez. Si vous avez vu un médecin ou passé des tests, indiquez qui et où. Des réponses approximatives suffisent, et « je ne sais pas » est une bonne réponse."],
+add:["Add an attack","Ajouter une crise"],mo:["Month","Mois"],care:["What happened","Ce qui s’est passé"],
+o_home:["Treated at home","Traitée à la maison"],o_er:["Emergency visit","Visite à l’urgence"],o_hosp:["Hospital stay","Hospitalisation"],
+days:["Days disrupted","Jours perturbés"],f_by:["Who did I see?","Qui ai-je vu ?"],
+o_fam:["Family doctor","Médecin de famille"],o_wic:["Walk-in clinic","Clinique sans rendez-vous"],o_ed:["Emergency doctor","Médecin à l’urgence"],o_hos:["Hospital team","Équipe de l’hôpital"],o_sur:["Surgeon or specialist","Chirurgien ou spécialiste"],o_self:["No one, I managed it myself","Personne, je l’ai géré moi-même"],
+f_wh:["Where (clinic or hospital)","Où (clinique ou hôpital)"],f_tt:["Tests I remember","Tests dont je me souviens"],
+o_blood:["Blood tests","Prises de sang"],o_scan:["A scan (CT or ultrasound)","Une imagerie (TDM ou échographie)"],o_both:["Blood tests and a scan","Prises de sang et imagerie"],o_none:["No tests","Aucun test"],o_idk:["I’m not sure","Je ne sais pas"],
+rm:["Remove","Retirer"],none:["No attacks added yet.","Aucune crise ajoutée."],
+leg:["Circle size and number show days disrupted. “ER” marks an emergency visit and “H” a hospital stay.","La taille du cercle et le chiffre indiquent les jours perturbés. « U » marque une visite à l’urgence et « H » une hospitalisation."],
+tlabel:["Timeline of attacks over the last 12 months","Chronologie des crises sur les 12 derniers mois"],
+o_yes:["Yes","Oui"],o_no:["No","Non"],o_unsure:["Not sure","Je ne sais pas"],
+h1:["The worst case I can live with","Le pire scénario que je peux accepter"],
+p1:["How hard would each of these be for you to accept? 0 means easy to accept. 10 means very hard.","Dans quelle mesure chacune de ces situations serait-elle difficile à accepter ? 0 signifie facile à accepter. 10 signifie très difficile."],
+c_hosp:["Another hospital stay","Une autre hospitalisation"],c_comp:["A complication after surgery","Une complication après la chirurgie"],c_stoma:["Needing a stoma, even temporarily","Avoir besoin d’une stomie, même temporaire"],c_flares:["Flare-ups limiting my life","Des crises qui limitent ma vie"],c_unk:["Not knowing when the next attack will come","Ne pas savoir quand surviendra la prochaine crise"],c_abx:["Taking antibiotics again and again","Prendre des antibiotiques encore et encore"],c_time:["Time away from work or family","Du temps loin du travail ou de ma famille"],
+h2:["About me","À mon sujet"],g_hl:["My health","Ma santé"],g_life:["My life","Ma vie"],g_dec:["My decision","Ma décision"],
+f_cond:["How am I between attacks?","Comment suis-je entre les crises ?"],o_well:["Well, back to normal","Bien, comme avant"],o_some:["Some ongoing discomfort","Un inconfort persistant"],o_often:["Often unwell","Souvent mal en point"],
+f_colo:["Have I had a colonoscopy?","Ai-je déjà eu une coloscopie ?"],f_thin:["Do I take blood thinners or steroids?","Est-ce que je prends des anticoagulants ou des stéroïdes ?"],f_prior:["Have I had abdominal surgery before?","Ai-je déjà eu une chirurgie abdominale ?"],
+f_meds:["Other health conditions and medications","Autres problèmes de santé et médicaments"],
+f_ch:["What I most want to protect","Ce que je veux le plus protéger"],
+h_work:["My work","Mon travail"],h_family:["Caring for family","Prendre soin de ma famille"],h_travel:["Travel","Les voyages"],h_sport:["Sport and exercise","Le sport et l’exercice"],h_social:["My social life","Ma vie sociale"],h_food:["Eating what I like","Manger ce que j’aime"],h_remote:["Living far from a hospital","Vivre loin d’un hôpital"],
+f_lean:["Where I lean today","Où je penche aujourd’hui"],o_ls:["Toward surgery","Vers la chirurgie"],o_lu:["Undecided","Indécis"],o_lo:["Toward continuing to observe","Vers la poursuite de l’observation"],
+f_know:["How much I know about my options","Ce que je sais de mes options"],o_k1:["Very little","Très peu"],o_k2:["Some","Un peu"],o_k3:["A lot","Beaucoup"],
+f_nums:["How I like to hear information","Comment j’aime recevoir l’information"],o_n1:["With detailed numbers","Avec des chiffres détaillés"],o_n2:["A simple summary","Un résumé simple"],o_n3:["I’d rather not hear numbers","Je préfère ne pas entendre de chiffres"],
+f_role:["How would I like the decision to be made?","Comment souhaiterais-je que la décision soit prise ?"],o_me:["I’d like to decide","Je souhaite décider"],o_tog:["Together with my surgeon","Ensemble avec mon chirurgien"],o_lead:["I’d like my surgeon to lead","Je souhaite que mon chirurgien dirige"],
+f_who:["Who is coming with me","Qui m’accompagne"],f_hope:["What I most want from this visit","Ce que j’attends le plus de cette visite"],f_worry:["In my own words, what worries me most","Dans mes mots, ce qui m’inquiète le plus"],f_more:["Anything else my surgeon should know","Autre chose que mon chirurgien devrait savoir"],
+h3:["More questions you might want to ask","D’autres questions que vous voudrez peut-être poser"],p3:["Tick any you’d like on your card. Questions suggested by your answers are already ticked.","Cochez celles que vous voulez sur votre carte. Les questions suggérées par vos réponses sont déjà cochées."],sug:["suggested for you","suggérée pour vous"],
+g_u:["Understanding my condition","Comprendre ma maladie"],g_s:["About surgery","À propos de la chirurgie"],g_w:["If I wait","Si j’attends"],g_r:["Recovery","La récupération"],g_p:["Practical matters","Questions pratiques"],
+next:["Next","Suivant"],back:["Back","Retour"],edit:["Edit my answers","Modifier mes réponses"],
+h4:["Your brief","Votre dossier"],pdf:["To save or print, use Export, then PDF, on this page.","Pour enregistrer ou imprimer, utilisez Exporter, puis PDF, sur cette page."],
+a_h:["My questions for my surgeon","Mes questions pour mon chirurgien"],notes:["Notes during the visit","Notes pendant la visite"],
+b_tag:["For the clinician, about 30 seconds","Pour le clinicien, environ 30 secondes"],b_h:["Patient brief: recurrent diverticulitis","Dossier du patient : diverticulite récurrente"],
+b_log:["Attacks, who I saw and tests","Crises, personnes vues et tests"],b_con:["Hardest outcomes to accept (0 to 10)","Situations les plus difficiles à accepter (0 à 10)"],nocon:["Not rated","Non évalué"],
+b_foot:["Prepared by the patient and self-reported. Not a medical record or a diagnosis.","Rempli par le patient, selon ses déclarations. Ce n’est ni un dossier médical ni un diagnostic."],
+c_h:["After the visit","Après la visite"],c_1:["In my own words, the plan is…","Dans mes mots, le plan est…"],c_2:["What is still unclear…","Ce qui reste flou…"],c_3:["Who do I call, and when?","Qui appeler, et quand ?"],c_d:["Where I am now","Où j’en suis"],d1:["I have decided","J’ai décidé"],d2:["I am leaning one way","Je penche d’un côté"],d3:["I need more time","J’ai besoin de plus de temps"],
+q_hosp:["How likely is another hospital stay for me if we keep observing?","Quelle est la probabilité d’une autre hospitalisation pour moi si nous continuons l’observation ?"],
+q_comp:["Which complications are most likely in my case, and how would they be handled?","Quelles complications sont les plus probables dans mon cas, et comment seraient-elles prises en charge ?"],
+q_stoma:["How likely is a stoma in my case, and would it be temporary?","Quelle est la probabilité d’une stomie dans mon cas, et serait-elle temporaire ?"],
+q_flares:["What can I expect day to day if I keep observing, and what would change the plan?","À quoi puis-je m’attendre au quotidien si je continue l’observation, et qu’est-ce qui changerait le plan ?"],
+q_unk:["Which warning signs should make me call or come in, and who do I call?","Quels signes d’alerte devraient me faire appeler ou consulter, et qui dois-je appeler ?"],
+q_abx:["How many more courses of antibiotics would be reasonable before we consider other options?","Combien de traitements d’antibiotiques supplémentaires seraient raisonnables avant d’envisager d’autres options ?"],
+q_inv:["Which tests confirmed that my attacks were diverticulitis, and do I need any more?","Quels tests ont confirmé que mes crises étaient de la diverticulite, et en ai-je besoin d’autres ?"],
+q_trv:["What should I know about travelling, or being far from a hospital, while I wait?","Que dois-je savoir sur les voyages, ou sur l’éloignement d’un hôpital, pendant que j’attends ?"],
+q_b1:["What would make you recommend surgery for me, rather than continuing to observe?","Qu’est-ce qui vous ferait recommander la chirurgie pour moi, plutôt que de continuer l’observation ?"],
+q_b2:["If I choose to wait, can I change my mind later?","Si je choisis d’attendre, puis-je changer d’avis plus tard ?"],
+q_u1:["What is happening in my colon, in plain language?","Que se passe-t-il dans mon côlon, en termes simples ?"],
+q_u2:["How likely am I to have another attack, and how serious could it be?","Quelle est la probabilité d’une autre crise, et quelle gravité pourrait-elle avoir ?"],
+q_u3:["Do my other conditions or medications change my risk or my options?","Mes autres problèmes de santé ou médicaments changent-ils mes risques ou mes options ?"],
+q_s1:["What does the operation involve, and could it be done with keyhole (laparoscopic) surgery?","En quoi consiste l’opération, et pourrait-elle se faire par laparoscopie ?"],
+q_s3:["What are the main risks of surgery for someone like me?","Quels sont les principaux risques de la chirurgie pour une personne comme moi ?"],
+q_w1:["What can I do now, such as diet or lifestyle, to lower the chance of another attack?","Que puis-je faire dès maintenant, comme l’alimentation ou le mode de vie, pour réduire le risque d’une autre crise ?"],
+q_w2:["When should I go to the emergency room rather than call?","Quand dois-je me rendre à l’urgence plutôt que d’appeler ?"],
+q_w3:["Would a colonoscopy or another test help us decide?","Une coloscopie ou un autre test nous aiderait-il à décider ?"],
+q_r1:["How long is the hospital stay, and what does recovery usually look like?","Combien de temps dure l’hospitalisation, et à quoi ressemble habituellement la récupération ?"],
+q_r2:["How long would I be off work or my usual activities?","Combien de temps serais-je absent du travail ou de mes activités habituelles ?"],
+q_r3:["What help would I need at home afterward, and for how long?","De quelle aide aurais-je besoin à la maison par la suite, et pendant combien de temps ?"],
+q_p1:["How long is the wait for surgery here, and what happens if my situation changes while I wait?","Quel est le délai d’attente pour une chirurgie ici, et que se passe-t-il si ma situation change pendant l’attente ?"],
+q_p2:["Who can I call with questions after today’s visit?","Qui puis-je appeler pour des questions après la visite d’aujourd’hui ?"],
+q_p3:["Can I get a second opinion, and how do I ask for one?","Puis-je obtenir un deuxième avis, et comment le demander ?"]};
+let lang=/^fr/i.test(navigator.language||"")?"fr":"en";
+const t=k=>D[k][lang=="fr"?1:0];
+const S={step:0,at:[],ch:[],ex:[],c:{hosp:0,comp:0,stoma:0,flares:0,unk:0,abx:0,time:0},f:{cond:"o_well",colo:"o_unsure",thin:"o_unsure",prior:"o_no",lean:"o_lu",know:"o_k2",nums:"o_n2",role:"o_tog",meds:"",who:"",hope:"",worry:"",more:""}};
+const F=S.f;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const M=[...Array(12)].map((_,i)=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth()-11+i,1)});
+const ml=(i,o)=>M[i].toLocaleDateString(lang,o||{month:"short",year:"numeric"});
+const opt=(a,v)=>a.map(([k,l])=>`<option value="${k}"${k==v?" selected":""}>${esc(l)}</option>`).join("");
+const os=a=>a.map(k=>[k,t(k)]);
+const YN=["o_yes","o_no","o_unsure"];
+const tot=()=>({n:S.at.length,d:S.at.reduce((a,b)=>a+(+b.d||0),0),h:S.at.filter(a=>a.care!="o_home").length});
+const totx=o=>lang=="fr"?`${o.n} crise${o.n>1?"s":""}, ${o.d} jour${o.d>1?"s":""} perturbé${o.d>1?"s":""}, ${o.h} urgence ou hospitalisation`:`${o.n} attack${o.n==1?"":"s"}, ${o.d} day${o.d==1?"":"s"} disrupted, ${o.h} emergency or hospital`;
+const up=(i,k,v)=>{S.at[i][k]=v;render()};
+const rm=i=>{S.at.splice(i,1);render()};
+const add=()=>{S.at.push({m:11,care:"o_home",d:3,by:"o_fam",wh:"",tt:"o_idk"});render()};
+const go=n=>{S.step=n;render();window.scrollTo(0,0)};
+const lg=l=>{lang=l;document.documentElement.lang=l;render()};
+const tg=k=>{const i=S.ch.indexOf(k);i<0?S.ch.push(k):S.ch.splice(i,1);render()};
+const ex=k=>{const i=S.ex.indexOf(k);i<0?S.ex.push(k):S.ex.splice(i,1)};
+const sel=(k,a)=>`<label>${t("f_"+k)}<select onchange="F.${k}=this.value">${opt(os(a),F[k])}</select></label>`;
+const txt=(k,a)=>`<label>${t("f_"+k)}${a?`<textarea oninput="F.${k}=this.value">${esc(F[k])}</textarea>`:`<input type="text" value="${esc(F[k])}" oninput="F.${k}=this.value">`}</label>`;
+
+function tl(){
+  const by=112,x=i=>30+i*49.1,k={};
+  let s=`<svg viewBox="0 0 600 140" role="img" aria-label="${esc(t("tlabel"))}" style="width:100%;height:auto"><line x1="12" y1="${by}" x2="588" y2="${by}" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>`;
+  M.forEach((_,i)=>{s+=`<text x="${x(i)}" y="134" font-size="11" text-anchor="middle" fill="var(--mut)">${esc(ml(i,{month:"short"}))}</text>`});
+  S.at.forEach(a=>{
+    const j=k[a.m]=(k[a.m]||0)+1,r=9+Math.min(+a.d||0,5),cy=by-r-(j-1)*30,cx=x(a.m),hot=a.care!="o_home";
+    s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${hot?"var(--am)":"var(--ac)"}"/><text x="${cx}" y="${cy+4}" font-size="11" font-weight="700" text-anchor="middle" fill="${hot?"#16283a":"var(--acf)"}">${+a.d||0}</text>`;
+    if(hot)s+=`<text x="${cx}" y="${cy-r-3}" font-size="10" font-weight="700" text-anchor="middle" fill="var(--fg)">${a.care=="o_er"?(lang=="fr"?"U":"ER"):"H"}</text>`;
+  });
+  return s+"</svg>";
+}
+const topC=()=>Object.entries(S.c).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,2);
+function qa(){
+  const k=topC().map(e=>e[0]=="time"?"q_r2":"q_"+e[0]);
+  if(S.at.some(a=>a.tt=="o_none"||a.tt=="o_idk"||a.by=="o_self"))k.push("q_inv");
+  if(S.ch.includes("work"))k.push("q_r2");
+  if(S.ch.includes("family"))k.push("q_r3");
+  if(S.ch.includes("travel")||S.ch.includes("remote"))k.push("q_trv");
+  if(F.thin=="o_yes")k.push("q_u3");
+  return [...new Set(k.concat("q_b1","q_b2"))];
+}
+const qk=()=>[...new Set(qa().concat(S.ex))];
+const G=[["g_u",["q_u1","q_u2","q_u3"]],["g_s",["q_s1","q_s3"]],["g_w",["q_w1","q_w2","q_w3"]],["g_r",["q_r1","q_r2","q_r3"]],["g_p",["q_p1","q_p2","q_p3"]]];
+const lines=n=>Array(n).fill('<div class="ln"></div>').join("");
+const blk=(h,v)=>`<div><h3>${esc(h)}</h3><p>${v?esc(v):"-"}</p></div>`;
+
+function view(){
+  const n=S.step;
+  if(n==0){
+    const rows=S.at.map((a,i)=>`<div class="row"><label>${t("mo")}<select onchange="up(${i},'m',+this.value)">${opt(M.map((_,j)=>[j,ml(j)]),a.m)}</select></label>
+<label>${t("care")}<select onchange="up(${i},'care',this.value)">${opt(os(["o_home","o_er","o_hosp"]),a.care)}</select></label>
+<label>${t("days")}<input type="number" min="0" max="30" value="${a.d}" onchange="up(${i},'d',Math.max(0,Math.min(30,+this.value||0)))"></label>
+<label>${t("f_by")}<select onchange="up(${i},'by',this.value)">${opt(os(["o_fam","o_wic","o_ed","o_hos","o_sur","o_self"]),a.by)}</select></label>
+<label>${t("f_wh")}<input type="text" value="${esc(a.wh)}" oninput="S.at[${i}].wh=this.value"></label>
+<label>${t("f_tt")}<select onchange="up(${i},'tt',this.value)">${opt(os(["o_blood","o_scan","o_both","o_none","o_idk"]),a.tt)}</select></label>
+<button class="lnk" onclick="rm(${i})">${t("rm")}</button></div>`).join("");
+    return `<h2>${t("h0")}</h2><p>${t("p0")}</p>${S.at.length?`<div class="sheet" style="margin-top:0">${tl()}<div class="sum">${totx(tot())}</div><div class="leg">${t("leg")}</div></div>`:`<p class="mut">${t("none")}</p>`}${rows}<button class="btn alt" onclick="add()">${t("add")}</button>`;
+  }
+  if(n==1)return `<h2>${t("h1")}</h2><p>${t("p1")}</p>`+Object.keys(S.c).map(k=>`<div class="sl"><label for="s_${k}">${t("c_"+k)}</label><div><input id="s_${k}" type="range" min="0" max="10" value="${S.c[k]}" oninput="S.c.${k}=+this.value;this.nextElementSibling.textContent=this.value"><output>${S.c[k]}</output></div></div>`).join("");
+  if(n==2)return `<h2>${t("h2")}</h2><h3>${t("g_hl")}</h3><div class="fg">${sel("cond",["o_well","o_some","o_often"])}${sel("colo",YN)}${sel("thin",YN)}${sel("prior",["o_yes","o_no"])}</div><div style="margin-top:12px">${txt("meds",1)}</div>
+<h3>${t("g_life")}</h3><p>${t("f_ch")}</p><div class="chips">${["work","family","travel","sport","social","food","remote"].map(k=>`<button type="button" class="chip" aria-pressed="${S.ch.includes(k)}" onclick="tg('${k}')">${t("h_"+k)}</button>`).join("")}</div>
+<h3>${t("g_dec")}</h3><div class="fg">${sel("lean",["o_ls","o_lu","o_lo"])}${sel("know",["o_k1","o_k2","o_k3"])}${sel("nums",["o_n1","o_n2","o_n3"])}${sel("role",["o_me","o_tog","o_lead"])}</div>
+<div class="fg" style="margin-top:12px">${txt("who")}</div><div style="margin-top:12px">${txt("hope",1)}</div><div style="margin-top:12px">${txt("worry",1)}</div><div style="margin-top:12px">${txt("more",1)}</div>`;
+  if(n==3){const A=qa(),K=qk();return `<h2>${t("h3")}</h2><p>${t("p3")}</p>`+G.map(([g,ks])=>`<h3>${t(g)}</h3>`+ks.map(k=>`<label class="rad"><input type="checkbox" ${K.includes(k)?"checked":""} ${A.includes(k)?"disabled":""} onchange="ex('${k}')"><span>${t(k)}${A.includes(k)?` <em class="mut">(${t("sug")})</em>`:""}</span></label>`).join("")).join("")}
+  if(n==4){
+  const o=tot(),tp=topC(),v=k=>t(F[k]);
+  const log=S.at.map(a=>`${ml(a.m)}: ${t(a.care)}, ${t(a.by)}${a.wh?" ("+a.wh+")":""}, ${t(a.tt)}`).join("\n");
+  return `<h2 class="noprint">${t("h4")}</h2><p class="noprint">${t("pdf")}</p>
+<section class="sheet"><h2>${t("a_h")}</h2><ol>${qk().map(k=>`<li>${esc(t(k))}</li>`).join("")}</ol><h3>${t("notes")}</h3>${lines(6)}</section>
+<section class="sheet"><div class="tag">${t("b_tag")}</div><h2>${t("b_h")}</h2>${S.at.length?tl()+`<div class="sum">${totx(o)}</div>`:""}
+<div class="g">${blk(t("b_log"),log)}${blk(t("b_con"),tp.length?tp.map(e=>`${t("c_"+e[0])}: ${e[1]}/10`).join("\n"):t("nocon"))}${blk(t("f_cond"),v("cond"))}${blk(t("f_colo"),v("colo"))}${blk(t("f_thin"),v("thin"))}${blk(t("f_prior"),v("prior"))}${blk(t("f_meds"),F.meds)}${blk(t("f_ch"),S.ch.map(k=>t("h_"+k)).join(", "))}${blk(t("f_lean"),v("lean"))}${blk(t("f_know"),v("know"))}${blk(t("f_nums"),v("nums"))}${blk(t("f_role"),v("role"))}${blk(t("f_who"),F.who)}${blk(t("f_hope"),F.hope)}${blk(t("f_worry"),F.worry)}${blk(t("f_more"),F.more)}</div><div class="foot">${t("b_foot")}</div></section>
+<section class="sheet"><h2>${t("c_h")}</h2><h3>${t("c_1")}</h3>${lines(3)}<h3>${t("c_2")}</h3>${lines(3)}<h3>${t("c_3")}</h3>${lines(2)}<h3>${t("c_d")}</h3><p>☐ ${t("d1")}&nbsp;&nbsp; ☐ ${t("d2")}&nbsp;&nbsp; ☐ ${t("d3")}</p></section>`;}
+}
+function render(){
+  const n=S.step,l=lang=="en"?"fr":"en";
+  document.getElementById("hd").innerHTML=`<div class="top"><div><h1>${t("app")}</h1><p>${t("sub")}</p></div><button class="lg" onclick="lg('${l}')" aria-label="${l=="fr"?"Français":"English"}">${l.toUpperCase()}</button></div>`;
+  $app.innerHTML=`<div class="noprint"><div class="proto">${t("proto")}</div><nav class="steps">${[0,1,2,3,4].map(i=>`<button onclick="go(${i})" ${i==n?'aria-current="step"':""}>${i+1}. ${t("st"+i)}</button>`).join("")}</nav></div>${view()}
+<div class="nav noprint">${n>0?`<button class="btn alt" onclick="go(${n-1})">${t("back")}</button>`:"<span></span>"}${n<4?`<button class="btn" onclick="go(${n+1})">${t("next")}</button>`:`<button class="btn alt" onclick="go(0)">${t("edit")}</button>`}</div>`;
+}
+const $app=document.getElementById("app");
+render();
+</script>
+</body>
+</html>
